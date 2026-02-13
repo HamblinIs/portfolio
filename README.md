@@ -46,8 +46,11 @@ summary: One concise summary sentence.
 tech:
   - TypeScript
   - Astro
-image: /images/projects/my-project-image.svg
-imageAlt: Accessible description of the project image.
+images:
+  - src: /images/projects/my-project-image-1.svg
+    alt: Accessible description of the first project image.
+  - src: /images/projects/my-project-image-2.svg
+    alt: Accessible description of the second project image.
 repoUrl: https://github.com/your-username/my-project
 liveUrl: https://example.com/my-project
 order: 4
@@ -58,7 +61,10 @@ order: 4
 
 Notes:
 - `repoUrl` and `liveUrl` are optional.
+- `repoUrl` and `liveUrl` accept either a real `http(s)` URL or placeholders like `private` / `none`.
+- Buttons render only when the value is a valid `http(s)` URL.
 - `order` controls card sorting in ascending order.
+- The first item in `images` is used as the project card cover image.
 
 ## Replace LinkedIn placeholder
 

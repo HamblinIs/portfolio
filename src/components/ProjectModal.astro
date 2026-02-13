@@ -3,17 +3,43 @@ interface Props {
   slug: string;
   title: string;
   summary: string;
-  image: string;
-  imageAlt: string;
+  images: { src: string; alt: string }[];
   tech: string[];
   repoUrl?: string;
   liveUrl?: string;
 }
 
-const { slug, title, summary, image, imageAlt, tech, repoUrl, liveUrl } = Astro.props;
+const { slug, title, summary, images, tech, repoUrl, liveUrl } = Astro.props;
 const dialogId = `project-modal-${slug}`;
 const titleId = `${dialogId}-title`;
 const summaryId = `${dialogId}-summary`;
+
+const nonLinkValues = new Set(['private', 'none', 'n/a', 'na']);
+
+const asRenderableUrl = (value?: string): string | null => {
+  if (!value) {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  if (nonLinkValues.has(trimmed.toLowerCase())) {
+    return null;
+  }
+
+  try {
+    const parsedUrl = new URL(trimmed);
+    if (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:') {
+      return trimmed;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+};
+
+const resolvedLiveUrl = asRenderableUrl(liveUrl);
+const resolvedRepoUrl = asRenderableUrl(repoUrl);
 ---
 
 <dialog class="project-modal" id={dialogId} data-project-modal aria-labelledby={titleId} aria-describedby={summaryId}>
@@ -22,7 +48,20 @@ const summaryId = `${dialogId}-summary`;
       Close
     </button>
 
-    <img src={image} alt={imageAlt} class="project-modal__image" loading="lazy" width="960" height="540" />
+    <div class="project-modal__gallery" aria-label={`${title} project gallery`}>
+      {
+        images.map((image, index) => (
+          <img
+            src={image.src}
+            alt={image.alt}
+            class={index === 0 ? 'project-modal__image project-modal__image--primary' : 'project-modal__image'}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            width="960"
+            height="540"
+          />
+        ))
+      }
+    </div>
 
     <header class="project-modal__header">
       <h3 id={titleId}>{title}</h3>
@@ -37,13 +76,15 @@ const summaryId = `${dialogId}-summary`;
       <slot />
     </div>
 
-    <div class="project-modal__links">
-      {liveUrl && (
-        <a class="button button--primary" href={liveUrl} target="_blank" rel="noreferrer">Live Demo</a>
-      )}
-      {repoUrl && (
-        <a class="button button--ghost" href={repoUrl} target="_blank" rel="noreferrer">Source Code</a>
-      )}
-    </div>
+    {(resolvedLiveUrl || resolvedRepoUrl) && (
+      <div class="project-modal__links">
+        {resolvedLiveUrl && (
+          <a class="button button--primary" href={resolvedLiveUrl} target="_blank" rel="noreferrer">Live Demo</a>
+        )}
+        {resolvedRepoUrl && (
+          <a class="button button--ghost" href={resolvedRepoUrl} target="_blank" rel="noreferrer">Source Code</a>
+        )}
+      </div>
+    )}
   </article>
 </dialog>

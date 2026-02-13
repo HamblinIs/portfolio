@@ -1,0 +1,64 @@
+Isaac Hamblin
+Space Systems Computer Engineer | Active TS SCI | Veteran
+United States
+isaac.hamblin@gmail.com
+linkedin.com/in/isaac-hamblin-6a81821b6
+801-837-2198
+Space Systems Computer Engineer expertly delivering software and systems for space and electro-optical
+analysis. Leads multi-million-dollar software efforts, designs internal development frameworks, and builds fullstack
+tools (React/TypeScript, Express, Postgres, Python, C/C++) to enable data-driven analysis and researcher
+access to large observatory and satellite datasets. Skilled in software lifecycle management, modeling and
+simulation of electro-optical systems, and CI/CD workflows (GitLab, Jira, Jenkins); seeks to apply systems
+engineering and software leadership to accelerate operational transition of space capabilities.
+Employment history
+Software Projects Lead,
+Air Force Research
+Laboratory, Oct 2022 -
+Present
+New Mexico, United States
+Space Systems
+Computer Engineer, Air
+Force Research
+Laboratory, Oct 2022 -
+Jul 2024
+Sales Manager, Fox Pest
+Control, May 2021 - Aug
+2022
+Virginia, United States
+In my role at Fox Pest Control, I led a dedicated team of door-to-door sales representatives,
+focusing on training and motivation. I conducted daily meetings to prepare our team for the
+challenges of field sales while also maintaining my own sales efforts. This hands-on approach
+fostered a strong team environment and encouraged resilience in a demanding role.
+D2D Sales Rep, Fox Pest Control, May 2020 - Aug 2022
+Virginia, United States
+Education
+Utah State University, United
+States, 2017 - 2022
+Computer Engineering
+Minors: Computer Science, Aerospace Studies
+Activities: Air Force ROTC, IEEE
+GPA: 3.9
+Certifications
+Space Force Supra Coder, Jul 2024
+United States Space Force
+Skills (1 Some Familiarity - 5 Expert)
+AWS/Cloudflare (3.5) Full-Stack Development (4.5) Agile Methodologies (4) Docker (3)
+Database Design (3.5) API Development (4) Kubernetes (2) Software Architecture (3.5)
+Technical Leadership (4) Requirements Gathering (4) Responsible Vibe Coding (4) GitOps (3)
+Designed development framework, enabling developers to more easily collaborate and deliver
+software to analysts and researchers, resulting in a 25% increase in development efficiency.
+Managed multiple software projects worth over $20M, delivering solutions to more than 50
+analysts and researchers.
+Oversaw development of one software project from inception to transition, ensuring on-time
+delivery within project milestones.
+Performed analysis of satellites using modeling and simulation of electro-optical systems,
+supporting 5+ observation campaigns per year
+Personally developed numerous software tools for both in-house and partner use, increasing
+tool adoption by 30%.
+Full-Stack Development: Architected and built a full stack satellite assessment database for
+comprehensive satellite system analysis and repository. React/Express/Postgres.
+Developed research focused React front end for the Unified Data Library. Making Billions of
+records and data searchable and viewable to AFRL researchers. React.
+Designed and built application for user friendly querying of decades of observatory data.
+Python.
+Skills: C, C++, Python, React (Typescript), SQL (Postgres), and Matlab

@@ -6,18 +6,26 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     category: 'Languages',
-    items: ['C/C++', 'Python', 'TypeScript', 'Verilog', 'SQL']
+    items: ['C', 'C++', 'Python', 'TypeScript', 'SQL (PostgreSQL)', 'MATLAB']
   },
   {
-    category: 'Embedded & Hardware',
-    items: ['Microcontrollers', 'Sensor Integration', 'UART/I2C/SPI', 'RTOS Basics']
+    category: 'Frontend & Mobile',
+    items: ['React', 'Next.js', 'Flutter', 'TypeScript UI Patterns']
   },
   {
-    category: 'Software Engineering',
-    items: ['System Design', 'Testing', 'Automation', 'CI/CD']
+    category: 'Backend & Cloud',
+    items: ['Node.js/Express', 'API Development', 'Cloudflare Workers', 'Cloudflare R2', 'Supabase Realtime', 'AWS']
   },
   {
-    category: 'Tools',
-    items: ['Git', 'Linux', 'Docker', 'Astro', 'Cloudflare Pages']
+    category: 'Embedded & Systems',
+    items: ['ESP32 / ESP-IDF', 'FreeRTOS', 'ESP-NOW', 'UART Interfaces', 'Real-Time Timing', 'System Architecture']
+  },
+  {
+    category: 'Data & Platforms',
+    items: ['Relational Database Design', 'Electro-Optical Modeling & Simulation', 'Observatory and Satellite Data Tooling']
+  },
+  {
+    category: 'Delivery & Leadership',
+    items: ['Technical Leadership', 'Software Lifecycle Management', 'Requirements Gathering', 'Agile Workflow', 'GitLab/Jira/Jenkins CI/CD']
   }
 ];

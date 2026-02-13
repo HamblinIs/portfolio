@@ -19,7 +19,7 @@ const projectsWithContent = await Promise.all(
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="section__inner">
     <p class="eyebrow">Projects</p>
-    <h2 class="section__title" id="projects-title">Built to solve real engineering problems</h2>
+    <h2 class="section__title" id="projects-title">Projects solving real problems</h2>
     <p class="section__lead">
       Each project card opens a detailed technical view with implementation notes, tools, and links.
     </p>
@@ -29,12 +29,13 @@ const projectsWithContent = await Promise.all(
         projectsWithContent.map(({ project, Content }) => {
           const dialogTarget = `project-modal-${project.slug}`;
           const triggerId = `project-trigger-${project.slug}`;
+          const coverImage = project.data.images[0];
 
           return (
             <article class="project-card" role="listitem">
               <img
-                src={project.data.image}
-                alt={project.data.imageAlt}
+                src={coverImage.src}
+                alt={coverImage.alt}
                 class="project-card__image"
                 loading="lazy"
                 width="640"
@@ -62,8 +63,7 @@ const projectsWithContent = await Promise.all(
                 slug={project.slug}
                 title={project.data.title}
                 summary={project.data.summary}
-                image={project.data.image}
-                imageAlt={project.data.imageAlt}
+                images={project.data.images}
                 tech={project.data.tech}
                 repoUrl={project.data.repoUrl}
                 liveUrl={project.data.liveUrl}

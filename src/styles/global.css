@@ -413,9 +413,22 @@ img {
   box-shadow: var(--ring-focus);
 }
 
+.project-modal__gallery {
+  margin-top: var(--space-sm);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
 .project-modal__image {
   border-radius: var(--radius-md);
-  margin-top: var(--space-sm);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid rgba(106, 235, 255, 0.24);
+}
+
+.project-modal__image--primary {
+  grid-column: 1 / -1;
 }
 
 .project-modal__header {
@@ -505,6 +518,14 @@ code {
 
   .project-modal__surface {
     padding: var(--space-md);
+  }
+
+  .project-modal__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .project-modal__image--primary {
+    grid-column: auto;
   }
 }
 
