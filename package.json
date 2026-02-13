@@ -1,0 +1,23 @@
+{
+  "name": "isaac-hamblin",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "Isaac Hamblin portfolio built with Astro",
+  "dependencies": {
+    "astro": "^5.17.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
+  }
+}

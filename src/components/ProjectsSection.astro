@@ -1,0 +1,148 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import ProjectModal from './ProjectModal.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
+const projectsWithContent = await Promise.all(
+  projects.map(async (project) => {
+    const { Content } = await render(project);
+    return { project, Content };
+  })
+);
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="section__inner">
+    <p class="eyebrow">Projects</p>
+    <h2 class="section__title" id="projects-title">Built to solve real engineering problems</h2>
+    <p class="section__lead">
+      Each project card opens a detailed technical view with implementation notes, tools, and links.
+    </p>
+
+    <div class="projects-grid" role="list">
+      {
+        projectsWithContent.map(({ project, Content }) => {
+          const dialogTarget = `project-modal-${project.slug}`;
+          const triggerId = `project-trigger-${project.slug}`;
+
+          return (
+            <article class="project-card" role="listitem">
+              <img
+                src={project.data.image}
+                alt={project.data.imageAlt}
+                class="project-card__image"
+                loading="lazy"
+                width="640"
+                height="360"
+              />
+              <div class="project-card__body">
+                <h3>{project.data.title}</h3>
+                <p>{project.data.summary}</p>
+                <ul class="chip-list" role="list" aria-label={`${project.data.title} technologies`}>
+                  {project.data.tech.map((item) => <li class="chip">{item}</li>)}
+                </ul>
+                <div class="project-card__actions">
+                  <button
+                    type="button"
+                    id={triggerId}
+                    class="button button--primary"
+                    data-open-modal={dialogTarget}
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+
+              <ProjectModal
+                slug={project.slug}
+                title={project.data.title}
+                summary={project.data.summary}
+                image={project.data.image}
+                imageAlt={project.data.imageAlt}
+                tech={project.data.tech}
+                repoUrl={project.data.repoUrl}
+                liveUrl={project.data.liveUrl}
+              >
+                <Content />
+              </ProjectModal>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const dialogs = document.querySelectorAll('dialog[data-project-modal]');
+
+    document.querySelectorAll('[data-open-modal]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!(button instanceof HTMLButtonElement)) {
+          return;
+        }
+
+        const targetId = button.dataset.openModal;
+        if (!targetId) {
+          return;
+        }
+
+        const dialog = document.getElementById(targetId);
+        if (!(dialog instanceof HTMLDialogElement)) {
+          return;
+        }
+
+        dialog.dataset.returnFocus = button.id;
+        dialog.showModal();
+
+        const closeButton = dialog.querySelector('[data-modal-close]');
+        if (closeButton instanceof HTMLButtonElement) {
+          closeButton.focus();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-modal-close]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const dialog = button.closest('dialog');
+        if (dialog instanceof HTMLDialogElement) {
+          dialog.close();
+        }
+      });
+    });
+
+    dialogs.forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        if (!(dialog instanceof HTMLDialogElement)) {
+          return;
+        }
+
+        const bounds = dialog.getBoundingClientRect();
+        const insideX = event.clientX >= bounds.left && event.clientX <= bounds.right;
+        const insideY = event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+
+        if (!insideX || !insideY) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        const triggerId = dialog.dataset.returnFocus;
+        if (!triggerId) {
+          return;
+        }
+
+        const trigger = document.getElementById(triggerId);
+        if (trigger instanceof HTMLElement) {
+          trigger.focus();
+        }
+      });
+    });
+  })();
+</script>

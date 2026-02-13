@@ -1,0 +1,49 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  tech: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+const { slug, title, summary, image, imageAlt, tech, repoUrl, liveUrl } = Astro.props;
+const dialogId = `project-modal-${slug}`;
+const titleId = `${dialogId}-title`;
+const summaryId = `${dialogId}-summary`;
+---
+
+<dialog class="project-modal" id={dialogId} data-project-modal aria-labelledby={titleId} aria-describedby={summaryId}>
+  <article class="project-modal__surface">
+    <button class="project-modal__close" type="button" data-modal-close aria-label={`Close ${title} details`}>
+      Close
+    </button>
+
+    <img src={image} alt={imageAlt} class="project-modal__image" loading="lazy" width="960" height="540" />
+
+    <header class="project-modal__header">
+      <h3 id={titleId}>{title}</h3>
+      <p id={summaryId}>{summary}</p>
+    </header>
+
+    <ul class="chip-list chip-list--tight" role="list" aria-label={`${title} technologies`}>
+      {tech.map((item) => <li class="chip">{item}</li>)}
+    </ul>
+
+    <div class="project-modal__content">
+      <slot />
+    </div>
+
+    <div class="project-modal__links">
+      {liveUrl && (
+        <a class="button button--primary" href={liveUrl} target="_blank" rel="noreferrer">Live Demo</a>
+      )}
+      {repoUrl && (
+        <a class="button button--ghost" href={repoUrl} target="_blank" rel="noreferrer">Source Code</a>
+      )}
+    </div>
+  </article>
+</dialog>

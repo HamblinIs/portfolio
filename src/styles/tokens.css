@@ -1,0 +1,40 @@
+:root {
+  --color-bg-base: #050916;
+  --color-bg-deep: #090f24;
+  --color-surface: rgba(10, 20, 44, 0.72);
+  --color-surface-strong: rgba(12, 24, 52, 0.9);
+  --color-border: rgba(106, 235, 255, 0.26);
+  --color-text-primary: #eef6ff;
+  --color-text-secondary: #b8c7da;
+  --color-accent: #6aebff;
+  --color-accent-strong: #2dd8f2;
+  --color-accent-alt: #ffbe55;
+  --color-shadow: rgba(3, 8, 24, 0.55);
+  --color-shadow-glow: rgba(106, 235, 255, 0.22);
+
+  --font-heading: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.1rem;
+  --radius-lg: 1.8rem;
+
+  --space-2xs: 0.35rem;
+  --space-xs: 0.65rem;
+  --space-sm: 0.9rem;
+  --space-md: 1.2rem;
+  --space-lg: 1.8rem;
+  --space-xl: 2.4rem;
+  --space-2xl: 3.4rem;
+  --space-3xl: 4.8rem;
+
+  --max-width: 72rem;
+
+  --ring-soft: 0 0 0 1px var(--color-border), 0 18px 30px -22px var(--color-shadow);
+  --ring-focus: 0 0 0 2px rgba(106, 235, 255, 0.36), 0 0 0 5px rgba(106, 235, 255, 0.15);
+
+  --duration-fast: 160ms;
+  --duration-medium: 280ms;
+  --duration-slow: 12000ms;
+  --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,0 +1,24 @@
+---
+import { skillGroups } from '../data/skills';
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="section__inner">
+    <p class="eyebrow">Skills</p>
+    <h2 class="section__title" id="skills-title">Technical toolkit</h2>
+    <p class="section__lead">A concise view of the technologies and domains I use most often.</p>
+
+    <ul class="skills-grid" role="list">
+      {
+        skillGroups.map((group) => (
+          <li class="skill-card">
+            <h3>{group.category}</h3>
+            <ul class="chip-list" role="list">
+              {group.items.map((item) => <li class="chip">{item}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

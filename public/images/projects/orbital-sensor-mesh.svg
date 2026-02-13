@@ -1,0 +1,17 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Orbital Sensor Mesh placeholder</title>
+  <desc id="desc">A stylized network of orbiting nodes around a central station.</desc>
+  <rect width="1280" height="720" fill="#07142E"/>
+  <circle cx="640" cy="360" r="88" fill="#0E2C5D" stroke="#6AEBFF" stroke-width="4"/>
+  <circle cx="640" cy="360" r="178" stroke="#2DD8F2" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="640" cy="360" r="268" stroke="#FFBE55" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="816" cy="360" r="18" fill="#6AEBFF"/>
+  <circle cx="640" cy="182" r="14" fill="#FFBE55"/>
+  <circle cx="468" cy="360" r="16" fill="#6AEBFF"/>
+  <circle cx="640" cy="628" r="14" fill="#FFBE55"/>
+  <path d="M640 360L816 360M640 360L640 182M640 360L468 360M640 360L640 628" stroke="#B8C7DA" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="180" cy="120" r="2" fill="white" fill-opacity="0.9"/>
+  <circle cx="1080" cy="148" r="2" fill="white" fill-opacity="0.7"/>
+  <circle cx="1040" cy="620" r="2" fill="#6AEBFF" fill-opacity="0.8"/>
+  <circle cx="220" cy="568" r="2" fill="#FFBE55" fill-opacity="0.8"/>
+</svg>

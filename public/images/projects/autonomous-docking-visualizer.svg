@@ -1,0 +1,20 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Autonomous Docking Visualizer placeholder</title>
+  <desc id="desc">A radar-like docking interface with approach vectors.</desc>
+  <rect width="1280" height="720" fill="#050D1C"/>
+  <circle cx="640" cy="360" r="250" fill="#081A39" stroke="#2DD8F2" stroke-opacity="0.45" stroke-width="3"/>
+  <circle cx="640" cy="360" r="180" stroke="#6AEBFF" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="640" cy="360" r="110" stroke="#6AEBFF" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M390 360H890" stroke="#B8C7DA" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M640 110V610" stroke="#B8C7DA" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M640 360L820 250" stroke="#FFBE55" stroke-width="5" stroke-linecap="round"/>
+  <path d="M640 360L760 486" stroke="#6AEBFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="820" cy="250" r="15" fill="#FFBE55"/>
+  <circle cx="760" cy="486" r="15" fill="#6AEBFF"/>
+  <circle cx="640" cy="360" r="22" fill="#0E2D5D" stroke="#6AEBFF" stroke-width="3"/>
+  <rect x="144" y="110" width="190" height="82" rx="14" fill="#102A54"/>
+  <rect x="944" y="538" width="190" height="82" rx="14" fill="#102A54"/>
+  <circle cx="160" cy="620" r="2" fill="white"/>
+  <circle cx="1120" cy="122" r="2" fill="#FFBE55"/>
+  <circle cx="1024" cy="120" r="2" fill="#6AEBFF"/>
+</svg>
